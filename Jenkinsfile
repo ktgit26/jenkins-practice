@@ -4,7 +4,7 @@ pipeline {
     stage('CheckOut') {
       steps {
         echo 'Code came from the GIT'
-        sh 'exit 1'
+        sh 'ls -l'
       }
     }
     stage ('Build') {
