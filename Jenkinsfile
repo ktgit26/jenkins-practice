@@ -18,7 +18,7 @@ pipeline {
         MY_SECRET = credentials('my-secret')
       }
       steps {
-        echo "secret value: ${MY_SECRET}"
+        sh 'echo "secret value: ${MY_SECRET}"'
         sh 'echo "LENGTH: ${#MY_SECRET}"'
         echo 'testing completed'
       }
