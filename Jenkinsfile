@@ -4,7 +4,7 @@ pipeline {
     stage('CheckOut') {
       steps {
         echo 'Code came from the GIT'
-        sh 'ls -l'
+        sh 'exit 1'
       }
     }
     stage ('Build') {
@@ -17,6 +17,17 @@ pipeline {
       steps {
         echo 'testing completed'
       }
+    }
+  }
+  post {
+    always {
+      echo 'Pipeline Completed'
+    }
+    success {
+      echo 'Pipeline runs successfully'
+    }
+    failure {
+      echo 'Pipeline Failed!!Check It Out'
     }
   }
 }
