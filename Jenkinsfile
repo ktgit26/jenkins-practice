@@ -18,6 +18,7 @@ pipeline {
       }
     }
     stage('Tests') {
+      when { expression { params.RUN_TESTS } }
             parallel {
                 stage('Unit Test') {
                     steps {
