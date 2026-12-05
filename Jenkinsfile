@@ -1,5 +1,9 @@
 pipeline {
   agent {label 'linux'}
+  parameters {
+        choice(name: 'ENVIRONMENT', choices: ['dev', 'qa', 'prod'], description: 'Kahan deploy karna hai?')
+        booleanParam(name: 'RUN_TESTS', defaultValue: true, description: 'Tests chalane hain?')
+    }
   stages {
     stage('CheckOut') {
       steps {
@@ -27,6 +31,11 @@ pipeline {
                         sleep 10
                     }
                 }
+            }
+        }
+    stage('Deploy') {
+            steps {
+                echo "Deploying to ${params.ENVIRONMENT}"
             }
         }
   }
