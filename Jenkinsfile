@@ -13,16 +13,22 @@ pipeline {
         sh 'bash hello.sh'
       }
     }
-    stage ('test') {
-      environment {
-        MY_SECRET = credentials('my-secret')
-      }
-      steps {
-        sh 'echo "secret value: ${MY_SECRET}"'
-        sh 'echo "LENGTH: ${#MY_SECRET}"'
-        echo 'testing completed'
-      }
-    }
+    stage('Tests') {
+            parallel {
+                stage('Unit Test') {
+                    steps {
+                        echo 'Unit tests chal rahe hain...'
+                        sleep 10
+                    }
+                }
+                stage('Security Scan') {
+                    steps {
+                        echo 'Security scan chal raha hai...'
+                        sleep 10
+                    }
+                }
+            }
+        }
   }
   post {
     always {
