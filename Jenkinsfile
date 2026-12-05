@@ -27,6 +27,16 @@ pipeline {
                 }
             }
         }
+        stage('Package') {
+            steps {
+                sh 'zip -r calculator.zip app.py'
+            }
+            post {
+                success {
+                    archiveArtifacts artifacts: 'calculator.zip', fingerprint: true
+                }
+            }
+        }
     }
     post {
         success { echo 'Sab tests pass!' }
