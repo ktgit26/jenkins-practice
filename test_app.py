@@ -1,5 +1,5 @@
 import unittest
-from app import add,multiply
+from app import add , multiply
 
 class TestCalculator(unittest.TestCase):
   def test_add(self):
