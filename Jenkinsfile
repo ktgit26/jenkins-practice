@@ -12,9 +12,19 @@ pipeline {
                 echo 'Code compile ho gaya, syntax sahi hai'
             }
         }
-        stage('Test') {
+       stage('Test') {
             steps {
-                sh 'python3 -m unittest -v'
+                sh '''
+                    python3 -m venv venv
+                    . venv/bin/activate
+                    pip install unittest-xml-reporting
+                    python3 -m xmlrunner discover -o test-reports
+                '''
+            }
+            post {
+                always {
+                    junit 'test-reports/*.xml'
+                }
             }
         }
     }
