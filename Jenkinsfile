@@ -1,55 +1,25 @@
 pipeline {
-  agent {label 'linux'}
-  parameters {
-        choice(name: 'ENVIRONMENT', choices: ['dev', 'qa', 'prod'], description: 'Kahan deploy karna hai?')
-        booleanParam(name: 'RUN_TESTS', defaultValue: true, description: 'Tests chalane hain?')
-    }
-  stages {
-    stage('CheckOut') {
-      steps {
-        echo 'Code came from the GIT'
-        sh 'ls -l'
-      }
-    }
-    stage ('Build') {
-      steps {
-        echo 'Building Start'
-        sh 'bash hello.sh'
-      }
-    }
-    stage('Tests') {
-      when { expression { params.RUN_TESTS } }
-            parallel {
-                stage('Unit Test') {
-                    steps {
-                        echo 'Unit tests chal rahe hain...'
-                        sleep 10
-                    }
-                }
-                stage('Security Scan') {
-                    steps {
-                        echo 'Security scan chal raha hai...'
-                        sleep 10
-                    }
-                }
-            }
-        }
-    stage('Deploy') {
+    agent any
+    stages {
+        stage('Checkout') {
             steps {
-                echo "Deploying to ${params.ENVIRONMENT}"
+                sh 'ls -l'
             }
         }
-  }
-  post {
-    always {
-      echo 'Pipeline Completed'
+        stage('Build') {
+            steps {
+                sh 'python3 -m py_compile app.py'
+                echo 'Code compile ho gaya, syntax sahi hai'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'python3 -m unittest -v'
+            }
+        }
     }
-    success {
-      echo 'Pipeline runs successfully'
+    post {
+        success { echo 'Sab tests pass!' }
+        failure { echo 'Kuch toot gaya, check karo!' }
     }
-    failure {
-      echo 'Pipeline Failed!!Check It Out'
-    }
-  }
 }
-      
