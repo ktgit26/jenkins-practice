@@ -24,8 +24,8 @@ pipeline {
             }
             post {
                 always {
-                    cleanWs()
                     junit 'test-reports/*.xml'
+                    cleanWs()
                 }
             }
         }
