@@ -25,7 +25,6 @@ pipeline {
             post {
                 always {
                     junit 'test-reports/*.xml'
-                    cleanWs()
                 }
             }
         }
@@ -46,6 +45,9 @@ pipeline {
         }
     }
     post {
+             always {
+                cleanWs()
+            }
         success { echo 'Sab tests pass!' }
         failure { echo 'Kuch toot gaya, check karo!' }
     }
