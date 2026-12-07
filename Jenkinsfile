@@ -45,9 +45,6 @@ pipeline {
         }
     }
     post {
-             always {
-                cleanWs()
-            }
         success { echo 'Sab tests pass!' }
         failure { echo 'Kuch toot gaya, check karo!' }
     }
