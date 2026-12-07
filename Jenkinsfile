@@ -24,6 +24,7 @@ pipeline {
             }
             post {
                 always {
+                    cleanWs()
                     junit 'test-reports/*.xml'
                 }
             }
@@ -36,6 +37,11 @@ pipeline {
                 success {
                     archiveArtifacts artifacts: 'calculator.zip', fingerprint: true
                 }
+            }
+        }
+        stage('Approval') {
+            steps {
+                input message: 'Shall we Proceed?', ok: 'YES'
             }
         }
     }
