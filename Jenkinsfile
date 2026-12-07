@@ -43,6 +43,13 @@ pipeline {
                 input message: 'Shall we Proceed?', ok: 'YES'
             }
         }
+        stage('Deploy') {
+            steps {
+                sh 'mkdir -p /tmp/deploy'
+                sh 'cp calculator.zip /tmp/deploy/'
+                echo 'Deploy ho gaya'
+            }
+        }
     }
     post {
         success { echo 'Sab tests pass!' }
