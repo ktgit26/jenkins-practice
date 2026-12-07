@@ -15,6 +15,7 @@ pipeline {
        stage('Test') {
             steps {
                 sh '''
+                    rm -rf test-reports
                     python3 -m venv venv
                     . venv/bin/activate
                     pip install unittest-xml-reporting
