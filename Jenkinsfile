@@ -13,13 +13,17 @@ pipeline {
             }
         }
        stage('Test') {
+            agent {
+                docker {
+                    image 'python:3.12-slim'
+                    args '-e HOME=/tmp'
+                }
+            }
             steps {
                 sh '''
                     rm -rf test-reports
-                    python3 -m venv venv
-                    . venv/bin/activate
-                    pip install unittest-xml-reporting
-                    python3 -m xmlrunner discover -o test-reports
+                    pip install --user unittest-xml-reporting
+                    python -m xmlrunner discover -o test-reports
                 '''
             }
             post {
