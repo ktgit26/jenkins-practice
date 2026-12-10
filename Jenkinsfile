@@ -42,6 +42,12 @@ pipeline {
                 }
             }
         }
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t calculator:${BUILD_NUMBER} .'
+                sh 'docker run --rm calculator:${BUILD_NUMBER}'
+            }
+        }
         stage('Approval') {
             steps {
                 input message: 'Shall we Proceed?', ok: 'YES'
