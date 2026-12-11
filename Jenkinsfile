@@ -60,6 +60,19 @@ pipeline {
                 echo 'Deploy ho gaya'
             }
         }
+         stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
+                    sh 'docker tag calculator:${BUILD_NUMBER} $DOCKER_USER/calculator:${BUILD_NUMBER}'
+                    sh 'docker push $DOCKER_USER/calculator:${BUILD_NUMBER}'
+                }
+            }
+        }
     }
     post {
         success { echo 'Sab tests pass!' }
