@@ -49,11 +49,13 @@ pipeline {
             }
         }
         stage('Approval') {
+            when {branch 'main'}
             steps {
                 input message: 'Shall we Proceed?', ok: 'YES'
             }
         }
         stage('Deploy') {
+            when {branch 'main'}
             steps {
                 sh 'mkdir -p /tmp/deploy'
                 sh 'cp calculator.zip /tmp/deploy/'
@@ -61,6 +63,7 @@ pipeline {
             }
         }
          stage('Push to Docker Hub') {
+            when {branch 'main'}
             steps {
                 withCredentials([usernamePassword(
                     credentialsId: 'dockerhub-creds',
