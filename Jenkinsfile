@@ -78,7 +78,7 @@ pipeline {
         }
     }
     post {
-        success { echo 'Sab tests pass!' }
+        success { echo 'SUCCESS!' }
         failure { echo 'Kuch toot gaya, check karo!' }
     }
 }
